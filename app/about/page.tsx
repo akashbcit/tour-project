@@ -1,0 +1,8 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { site } from "@/lib/content";
+import { PageHero, CTASection, Eyebrow } from "@/components/sections";
+import { PageMotion } from "@/components/motion";
+export default function AboutPage() {
+ return <PageMotion><PageHero effect="leaves" kicker="The people behind the plan" title={<>Travel should feel<br/><span className="text-orange">personal.</span></>} description="Satyam Tours & Travels helps travellers plan journeys around Kashmir, Katra and the Himalayan region." image="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85"/><section className="bg-cream py-20 text-ink"><div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-2 md:px-8"><div><Eyebrow>Our approach</Eyebrow><h2 className="font-display text-4xl font-extrabold">Good travel is in the details.</h2></div><div className="space-y-5 text-base leading-8 text-slate-600"><p>Every memorable trip begins with understanding what matters to the traveller: the pace, the places, the people and the practical details.</p><p>Based in {site.location}, Satyam Tours & Travels focuses on Kashmir journeys, Katra travel coordination and Himalayan experiences.</p><p>The business information identifies {site.contactPerson} as a contact associated with the company. Add the verified company story, registration details, operating history and team photographs here to make this page more personal and complete.</p><Link href="/contact" className="btn-primary mt-3">Talk to our team <ArrowUpRight size={17}/></Link></div></div></section><CTASection/></PageMotion>;
+}

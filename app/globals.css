@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: #071522; color: #fff; font-family: 'Manrope', sans-serif; }
+::selection { background: #ff6b35; color: #fff; }
+a, button { -webkit-tap-highlight-color: transparent; }
+.btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:.65rem; border-radius:999px; background:#ff6b35; padding:1rem 1.55rem; color:#fff; font-size:.82rem; font-weight:800; transition:transform .25s, background .25s, box-shadow .25s; box-shadow:0 12px 35px rgba(255,107,53,.18); }
+.btn-primary:hover { transform:translateY(-3px); background:#ff8052; box-shadow:0 18px 45px rgba(255,107,53,.28); }
+.btn-outline { display:inline-flex; align-items:center; justify-content:center; gap:.65rem; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:1rem 1.55rem; color:white; font-size:.82rem; font-weight:800; transition:all .25s; }
+.btn-outline:hover { border-color:#ff6b35; background:rgba(255,107,53,.1); transform:translateY(-3px); }
+.eyebrow { color:#ff6b35; font-size:10px; font-weight:800; letter-spacing:.24em; text-transform:uppercase; }
+.social { display:grid; width:40px; height:40px; place-items:center; border:1px solid rgba(255,255,255,.14); border-radius:50%; color:#d4dce3; transition:.2s; }
+.social:hover { border-color:#ff6b35; background:#ff6b35; color:white; }
+details summary::-webkit-details-marker { display:none; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+
+.field { width:100%; border:1px solid #dbe2e8; border-radius:12px; background:#f8fafc; padding:13px 14px; color:#10263a; outline:none; font-size:13px; font-weight:500; transition:border .2s, box-shadow .2s; }
+.field:focus { border-color:#ff6b35; box-shadow:0 0 0 3px rgba(255,107,53,.12); }
+.field::placeholder { color:#94a3b8; }
+
+/* ═══════════════ BANNER FX (see components/banner-fx.tsx) ═══════════════ */
+.fx-layer { position:absolute; inset:0; overflow:hidden; pointer-events:none; container-type:size; }
+.fx-layer * { pointer-events:none; }
+@media (prefers-reduced-motion: reduce) { .fx-layer { display:none; } }
+
+/* snow */
+.fx-snow { position:absolute; top:0; border-radius:50%; background:#fff; box-shadow:0 0 6px rgba(255,255,255,.7); animation:fx-snow linear infinite; will-change:transform; }
+@keyframes fx-snow { 0%{transform:translate3d(0,-12px,0)} 50%{transform:translate3d(calc(var(--drift)*-1),50cqh,0)} 100%{transform:translate3d(var(--drift),calc(100cqh + 12px),0)} }
+
+/* sky lanterns */
+.fx-lantern { position:absolute; bottom:-90px; width:var(--s); height:calc(var(--s)*1.25); animation:fx-rise var(--d) linear var(--dl) infinite; will-change:transform,opacity; }
+.fx-lantern-body { position:relative; display:block; width:100%; height:100%; border-radius:46% 46% 38% 38% / 58% 58% 42% 42%; background:radial-gradient(ellipse at 50% 80%, #fffbe0 0%, #ffd27a 30%, #ff9a3c 65%, #e8571f 100%); box-shadow:0 0 calc(var(--s)*.7) calc(var(--s)*.14) rgba(255,150,50,.5), inset 0 -6px 10px rgba(255,255,255,.35); animation:fx-sway calc(var(--d)/5) ease-in-out infinite alternate; }
+.fx-lantern-body::after { content:""; position:absolute; left:20%; right:20%; bottom:-3%; height:9%; border-radius:50%; background:#7a2e10; opacity:.65; }
+@keyframes fx-rise { 0%{transform:translate3d(0,0,0);opacity:0} 8%{opacity:1} 85%{opacity:.9} 100%{transform:translate3d(var(--sw),calc(-100cqh - 180px),0);opacity:0} }
+@keyframes fx-sway { from{transform:translateX(-10px) rotate(-4deg)} to{transform:translateX(10px) rotate(4deg)} }
+
+/* shikara boat */
+.fx-boat { position:absolute; left:100%; width:var(--bw,300px); animation:fx-cross var(--bd,70s) linear var(--bdl,0s) infinite; will-change:transform; filter:drop-shadow(0 10px 18px rgba(0,0,0,.35)); }
+.fx-boat > div { animation:fx-bob 5s ease-in-out infinite; transform-origin:50% 60%; }
+@keyframes fx-cross { to { transform:translateX(calc(-100cqw - 100%)); } }
+@keyframes fx-bob { 0%,100%{transform:translateY(0) rotate(-.7deg)} 50%{transform:translateY(-5px) rotate(.9deg)} }
+.fx-paddle { transform-origin:308px 66px; animation:fx-paddle 3.6s ease-in-out infinite alternate; }
+@keyframes fx-paddle { from{transform:rotate(-9deg)} to{transform:rotate(9deg)} }
+.fx-flag { transform-origin:180px 23px; animation:fx-flag 1.2s ease-in-out infinite alternate; }
+@keyframes fx-flag { from{transform:skewY(-8deg) scaleX(1)} to{transform:skewY(8deg) scaleX(.85)} }
+.fx-ripple { transform-box:fill-box; transform-origin:center; animation:fx-ripple 3.3s ease-out infinite; opacity:0; }
+@keyframes fx-ripple { 0%{transform:scale(.55);opacity:.7} 100%{transform:scale(1.2);opacity:0} }
+
+/* waves */
+.fx-waves { position:absolute; left:0; right:0; bottom:0; height:84px; }
+.fx-waves span { position:absolute; left:0; right:0; bottom:0; height:60px; background-repeat:repeat-x; background-size:1200px 60px; animation:fx-wave 24s linear infinite; }
+.fx-waves span:nth-child(1) { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 V60 H0Z' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E"); }
+.fx-waves span:nth-child(2) { height:46px; background-size:900px 46px; animation-duration:16s; animation-direction:reverse; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 46' preserveAspectRatio='none'%3E%3Cpath d='M0 23 Q112 2 225 23 T450 23 T675 23 T900 23 V46 H0Z' fill='%23ff6b35' fill-opacity='.10'/%3E%3C/svg%3E"); }
+@keyframes fx-wave { to { background-position-x:-1200px; } }
+
+/* chinar leaves */
+.fx-leaf { position:absolute; top:-40px; animation:fx-leaf linear infinite; will-change:transform; filter:drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+.fx-leaf-spin { width:100%; height:100%; animation:fx-spin linear infinite; }
+@keyframes fx-leaf { 0%{transform:translate3d(0,0,0)} 25%{transform:translate3d(calc(var(--drift)*.8),25cqh,0)} 50%{transform:translate3d(calc(var(--drift)*-.3),55cqh,0)} 75%{transform:translate3d(calc(var(--drift)*.6),80cqh,0)} 100%{transform:translate3d(var(--drift),calc(100cqh + 60px),0)} }
+@keyframes fx-spin { from{transform:rotate3d(.5,1,.3,0deg)} to{transform:rotate3d(.5,1,.3,360deg)} }
+
+/* fireflies */
+.fx-firefly { position:absolute; border-radius:50%; background:#ffe27a; box-shadow:0 0 10px 3px rgba(255,214,90,.75); animation:fx-drift var(--d) ease-in-out var(--dl) infinite alternate, fx-blink var(--b) ease-in-out var(--dl) infinite; }
+@keyframes fx-drift { to { transform:translate(var(--dx),var(--dy)); } }
+@keyframes fx-blink { 0%,100%{opacity:.1} 50%{opacity:1} }
+
+/* birds */
+.fx-flock { position:absolute; left:0; width:0; height:0; animation:fx-fly var(--fd) linear var(--fdl) infinite; will-change:transform; }
+.fx-flock > span { position:absolute; left:0; top:0; width:34px; height:17px; }
+.fx-bird { display:block; width:100%; height:100%; opacity:.85; transform-box:fill-box; transform-origin:center; animation:fx-flap .7s ease-in-out infinite alternate; }
+@keyframes fx-fly { from{transform:translate3d(-120px,0,0)} to{transform:translate3d(calc(100cqw + 160px),var(--rise),0)} }
+@keyframes fx-flap { from{transform:scaleY(1)} to{transform:scaleY(.3)} }
+
+/* mist + dust */
+.fx-mist { position:absolute; height:42%; border-radius:50%; background:radial-gradient(ellipse at center, rgba(255,255,255,.2), rgba(255,255,255,0) 70%); filter:blur(26px); animation:fx-mist var(--md) ease-in-out var(--mdl) infinite alternate; }
+@keyframes fx-mist { from{transform:translateX(-18%)} to{transform:translateX(18%)} }
+.fx-ember { position:absolute; bottom:-10px; border-radius:50%; background:#ffd98a; box-shadow:0 0 8px 2px rgba(255,200,100,.6); animation:fx-ember var(--e) linear var(--edl) infinite; opacity:0; }
+.fx-ember-warm { background:#ffb347; box-shadow:0 0 8px 2px rgba(255,120,40,.65); }
+@keyframes fx-ember { 0%{transform:translate3d(0,0,0);opacity:0} 15%{opacity:.9} 100%{transform:translate3d(var(--drift),-70cqh,0);opacity:0} }
+
+/* paper plane */
+.fx-plane { position:absolute; left:0; top:0; width:150px; animation:fx-plane 16s ease-in-out infinite; will-change:transform; filter:drop-shadow(0 6px 10px rgba(0,0,0,.3)); }
+.fx-plane svg { display:block; width:100%; height:auto; }
+@keyframes fx-plane { 0%{transform:translate(-160px,60cqh) rotate(-14deg)} 45%{transform:translate(45cqw,22cqh) rotate(-4deg)} 100%{transform:translate(calc(100cqw + 40px),44cqh) rotate(10deg)} }
+
+/* diyas */
+.fx-diya-track { position:absolute; left:0; width:var(--s); animation:fx-diya var(--dd) linear var(--ddl) infinite; will-change:transform; }
+@keyframes fx-diya { from{transform:translateX(-80px)} to{transform:translateX(calc(100cqw + 80px))} }
+.fx-diya { position:relative; display:block; width:100%; height:calc(var(--s)*.9); animation:fx-bob 4s ease-in-out infinite; }
+.fx-bowl { position:absolute; left:0; right:0; bottom:0; height:46%; border-radius:0 0 100px 100px; background:linear-gradient(#c8622a,#8f3a14); box-shadow:inset 0 3px 0 rgba(255,255,255,.2); }
+.fx-flame { position:absolute; left:50%; bottom:42%; width:24%; height:52%; margin-left:-12%; border-radius:50% 50% 50% 50% / 62% 62% 38% 38%; background:linear-gradient(#fff6c2,#ffb02e 55%,#ff6b35); box-shadow:0 0 14px 5px rgba(255,160,50,.75); transform-origin:50% 100%; animation:fx-flicker .35s ease-in-out infinite alternate; }
+.fx-diya-glow { position:absolute; left:-60%; right:-60%; bottom:-35%; height:30%; border-radius:50%; background:radial-gradient(ellipse, rgba(255,160,60,.45), transparent 70%); }
+@keyframes fx-flicker { from{transform:scale(.92,1.05) rotate(-3deg)} to{transform:scale(1.06,.9) rotate(3deg)} }
+
+/* road + van */
+.fx-road { position:absolute; left:0; right:0; bottom:0; height:34px; background:linear-gradient(#0c1a27,#08121c); border-top:1px solid rgba(255,255,255,.12); }
+.fx-road span { position:absolute; left:0; right:0; top:50%; height:3px; background:repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 36px, transparent 36px 72px); animation:fx-dash .6s linear infinite; }
+@keyframes fx-dash { to { background-position-x:-72px; } }
+.fx-van { position:absolute; left:0; bottom:14px; width:min(260px,52vw); animation:fx-drive 14s linear infinite; will-change:transform; }
+.fx-van > div { animation:fx-jolt .5s ease-in-out infinite alternate; }
+@keyframes fx-drive { from{transform:translateX(-120%)} to{transform:translateX(calc(100cqw + 20px))} }
+@keyframes fx-jolt { from{transform:translateY(0)} to{transform:translateY(-1.5px)} }
+.fx-wheel { transform-box:view-box; animation:fx-wheel .45s linear infinite; }
+@keyframes fx-wheel { to { transform:rotate(360deg); } }
