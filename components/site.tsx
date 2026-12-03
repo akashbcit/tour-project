@@ -48,7 +48,7 @@ export function Footer() {
         <div><h4 className="eyebrow">Travel themes</h4><div className="mt-5 grid gap-3 text-sm text-slate-400">{["Kashmir tour packages","Gulmarg holidays","Pahalgam sightseeing","Srinagar travel","Katra pilgrimage assistance","Jammu & Kashmir trips"].map(x=><span key={x}>{x}</span>)}</div></div>
         <div><h4 className="eyebrow">Get in touch</h4><div className="mt-5 grid gap-4 text-sm text-slate-400"><span className="flex gap-3"><MapPin size={17} className="text-orange"/>{site.location}</span><a className="flex gap-3 hover:text-white" href={`tel:${site.phone}`}><Phone size={17} className="text-orange"/>{site.phone}</a><a className="flex gap-3 hover:text-white" href={`mailto:${site.email}`}><Mail size={17} className="text-orange"/>{site.email}</a></div><Link href="/contact" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-orange">Send an enquiry <ArrowUpRight size={15}/></Link></div>
       </div>
-      <div className="border-t border-white/10 px-5 py-5 text-center text-xs text-slate-500">© {new Date().getFullYear()} {site.name}. All rights reserved. <span className="mx-2">·</span> Travel thoughtfully.</div>
+      <div className="border-t border-white/10 px-5 py-5 text-center text-xs text-slate-500">© {new Date().getFullYear()} {site.name}. All rights reserved. <span className="mx-2">·</span> Travel thoughtfully. <span className="mx-2">·</span> Created by <a href="https://blackcapit.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-orange hover:underline">Black Cap IT</a></div>
     </footer>
   );
 }
