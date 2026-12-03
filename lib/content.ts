@@ -40,7 +40,7 @@ export const packages = [
     duration: "4 Nights / 5 Days",
     region: "Srinagar · Gulmarg · Pahalgam",
     description: "A short escape built around alpine views, peaceful lakes and the iconic landscapes of Kashmir.",
-    image: "https://images.unsplash.com/photo-1566837497312-7be4a667b827?auto=format&fit=crop&w=1400&q=85",
+    image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85",
     tag: "Valley favourite",
     highlights: ["Srinagar", "Gulmarg", "Pahalgam"],
     itinerary: [
@@ -93,7 +93,7 @@ export const packages = [
 export const destinations = [
   { name: "Srinagar", subtitle: "Lakeside calm & city culture", image: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=85", text: "A natural starting point for exploring Kashmir, with lakeside views, gardens and mountain backdrops." },
   { name: "Gulmarg", subtitle: "High-altitude mountain beauty", image: "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=85", text: "Known for expansive meadows, mountain scenery and seasonal snow experiences." },
-  { name: "Pahalgam", subtitle: "Rivers, pine forests & valleys", image: "https://images.unsplash.com/photo-1566837497312-7be4a667b827?auto=format&fit=crop&w=1200&q=85", text: "A scenic valley escape with riverside landscapes and a relaxed mountain atmosphere." },
+  { name: "Pahalgam", subtitle: "Rivers, pine forests & valleys", image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85", text: "A scenic valley escape with riverside landscapes and a relaxed mountain atmosphere." },
   { name: "Katra", subtitle: "A gateway for your yatra", image: "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=1200&q=85", text: "A key base for travellers planning a pilgrimage visit and onward travel in the Jammu region." },
   { name: "Ladakh", subtitle: "Big skies & rugged horizons", image: "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=85", text: "A dramatic high-altitude region to consider for a separate, carefully planned journey." }
 ];
